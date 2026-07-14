@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dịch vụ sửa máy đo huyết áp chuyên nghiệp, báo giá trước khi sửa, bảo hành rõ ràng và hỗ trợ gửi máy toàn quốc." />
+  <title>Sửa Máy Đo Huyết Áp | Gấu Trúc Đỏ</title>
+  <style>
+    :root{
+      --navy:#071f3d;
+      --navy-2:#0b2f52;
+      --teal:#16b7b0;
+      --teal-dark:#0d8f92;
+      --orange:#ff6a18;
+      --orange-dark:#e85809;
+      --text:#16324a;
+      --muted:#6a7f92;
+      --bg:#f5f9fc;
+      --white:#ffffff;
+      --line:#dde8f1;
+      --shadow:0 18px 50px rgba(7,31,61,.10);
+      --shadow-soft:0 10px 28px rgba(7,31,61,.07);
+      --radius:22px;
+      --container:1180px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Arial,Helvetica,sans-serif;
+      color:var(--text);
+      background:#fff;
+      line-height:1.6;
+    }
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    .container{width:min(var(--container),calc(100% - 32px));margin:auto}
+    .section{padding:82px 0}
+    .section-soft{background:linear-gradient(180deg,#f7fbff 0%,#fff 100%)}
+    .section-title{
+      text-align:center;
+      margin:0 0 12px;
+      color:var(--navy);
+      font-size:clamp(30px,3.5vw,46px);
+      line-height:1.15;
+      letter-spacing:-.8px;
+    }
+    .section-subtitle{
+      max-width:760px;
+      margin:0 auto 42px;
+      text-align:center;
+      color:var(--muted);
+      font-size:18px;
+    }
+    .eyebrow{
+      color:var(--teal-dark);
+      font-weight:900;
+      letter-spacing:.8px;
+      text-transform:uppercase;
+      font-size:13px;
+      margin-bottom:10px;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      min-height:50px;
+      padding:0 22px;
+      border-radius:14px;
+      font-weight:900;
+      border:1px solid transparent;
+      cursor:pointer;
+      transition:.2s ease;
+    }
+    .btn-primary{
+      color:#fff;
+      background:linear-gradient(135deg,var(--orange),#ff8b34);
+      box-shadow:0 14px 28px rgba(255,106,24,.25);
+    }
+    .btn-primary:hover{transform:translateY(-1px);background:var(--orange-dark)}
+    .btn-teal{
+      color:#fff;
+      background:linear-gradient(135deg,var(--teal-dark),var(--teal));
+    }
+    .btn-outline{
+      background:#fff;
+      color:var(--navy);
+      border-color:#bfd2e3;
+    }
+
+    /* Header */
+    .header{
+      position:sticky;
+      top:0;
+      z-index:999;
+      background:rgba(255,255,255,.94);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid #edf3f7;
+    }
+    .nav{
+      min-height:76px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:11px;
+      color:#e1372e;
+      font-weight:900;
+      font-size:23px;
+    }
+    .brand-mark{
+      width:44px;height:44px;border-radius:14px;
+      display:grid;place-items:center;
+      background:#fff1ef;
+      border:1px solid #ffd2cd;
+      font-size:24px;
+    }
+    .brand small{
+      display:block;
+      color:#7c8b99;
+      font-size:11px;
+      font-weight:700;
+      margin-top:-3px;
+    }
+    .menu{display:flex;align-items:center;gap:26px;font-weight:800;color:#26445e}
+    .menu a:hover{color:var(--teal-dark)}
+    .nav-actions{display:flex;align-items:center;gap:10px}
+    .mobile-toggle{display:none;border:none;background:none;font-size:28px;color:var(--navy)}
+
+    /* Hero */
+    .hero{
+      position:relative;
+      overflow:hidden;
+      color:#fff;
+      background:
+        radial-gradient(circle at 15% 25%,rgba(22,183,176,.18),transparent 28%),
+        linear-gradient(135deg,#061a34 0%,#0a2c50 52%,#0f4169 100%);
+      padding:58px 0 64px;
+    }
+    .hero::before{
+      content:"";
+      position:absolute;inset:0;
+      background:
+        linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px),
+        linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px);
+      background-size:40px 40px;
+      pointer-events:none;
+    }
+    .hero-grid{
+      position:relative;
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:42px;
+      align-items:center;
+    }
+    .hero h1{
+      margin:0 0 16px;
+      font-size:clamp(46px,5vw,74px);
+      line-height:1.02;
+      letter-spacing:-1.7px;
+    }
+    .hero h1 span{color:var(--teal)}
+    .hero-lead{
+      color:rgba(255,255,255,.82);
+      font-size:19px;
+      max-width:650px;
+      margin:0 0 24px;
+    }
+    .hero-points{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:12px 18px;
+      margin:26px 0 30px;
+    }
+    .point{display:flex;gap:10px;align-items:flex-start;font-weight:800;color:#e7f2fa}
+    .point i{
+      width:23px;height:23px;flex:0 0 23px;
+      display:grid;place-items:center;
+      border-radius:50%;
+      background:linear-gradient(135deg,var(--teal),#44d0ca);
+      color:#fff;font-style:normal;font-size:12px;
+      margin-top:2px;
+    }
+    .hero-actions{display:flex;flex-wrap:wrap;gap:14px}
+    .hero-meta{margin-top:17px;color:#b9d0e2;font-weight:700;font-size:14px}
+    .hero-media{
+      position:relative;
+      min-height:520px;
+      border-radius:30px;
+      padding:12px;
+      background:rgba(255,255,255,.09);
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow:0 28px 70px rgba(0,0,0,.25);
+    }
+    .hero-media-inner{
+      min-height:496px;
+      height:100%;
+      border-radius:23px;
+      overflow:hidden;
+      background:#d9eaf4;
+    }
+    .hero-media img{width:100%;height:100%;object-fit:cover}
+    .hero-float{
+      position:absolute;
+      right:-14px;
+      background:#fff;
+      color:var(--navy);
+      padding:14px 16px;
+      border-radius:16px;
+      box-shadow:var(--shadow);
+      font-size:14px;
+      min-width:195px;
+    }
+    .hero-float strong{display:block}
+    .hero-float.one{top:28px}
+    .hero-float.two{top:112px}
+    .hero-float.three{top:196px}
+    .hero-stats{
+      position:relative;
+      margin-top:28px;
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:1px;
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.14);
+      border-radius:18px;
+      overflow:hidden;
+    }
+    .hero-stat{
+      padding:20px;
+      background:rgba(4,25,52,.72);
+      text-align:center;
+    }
+    .hero-stat strong{display:block;font-size:22px}
+    .hero-stat span{color:#c8d9e7;font-size:14px}
+
+    /* About */
+    .about-grid{
+      display:grid;
+      grid-template-columns:.9fr 1.1fr;
+      gap:46px;
+      align-items:center;
+    }
+    .image-collage{
+      display:grid;
+      grid-template-columns:1.25fr .75fr;
+      gap:14px;
+      position:relative;
+    }
+    .image-collage img{
+      width:100%;
+      object-fit:cover;
+      border-radius:24px;
+      box-shadow:var(--shadow-soft);
+    }
+    .image-collage .big{height:420px}
+    .small-stack{display:grid;gap:14px}
+    .small-stack img{height:203px}
+    .experience-badge{
+      position:absolute;
+      left:-18px;bottom:34px;
+      padding:16px 20px;
+      border-radius:18px;
+      color:#fff;
+      background:linear-gradient(135deg,var(--teal-dark),var(--teal));
+      box-shadow:0 16px 34px rgba(13,143,146,.25);
+      font-weight:900;
+    }
+    .experience-badge strong{display:block;font-size:24px}
+    .about-copy h2{
+      margin:0 0 16px;
+      color:var(--navy);
+      font-size:clamp(34px,4vw,50px);
+      line-height:1.12;
+    }
+    .about-copy>p{color:var(--muted);font-size:18px}
+    .feature-list{display:grid;gap:14px;margin:24px 0 28px}
+    .feature-item{display:flex;gap:14px;align-items:flex-start}
+    .feature-icon{
+      width:46px;height:46px;flex:0 0 46px;
+      display:grid;place-items:center;
+      border-radius:14px;
+      color:#fff;
+      background:linear-gradient(135deg,var(--teal-dark),var(--teal));
+    }
+    .feature-item strong{display:block;color:var(--navy)}
+    .feature-item span{color:var(--muted)}
+
+    /* Counter strip */
+    .counter-strip{
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      border-radius:22px;
+      overflow:hidden;
+      background:linear-gradient(135deg,#0c86a3,#14beb3);
+      color:#fff;
+      box-shadow:var(--shadow);
+    }
+    .counter{padding:24px 16px;text-align:center;border-right:1px solid rgba(255,255,255,.22)}
+    .counter:last-child{border-right:none}
+    .counter strong{display:block;font-size:28px}
+    .counter span{font-size:14px;color:#e7fffd}
+
+    /* Cards */
+    .grid{display:grid;gap:20px}
+    .problem-grid{grid-template-columns:repeat(3,1fr)}
+    .card{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:24px;
+      box-shadow:var(--shadow-soft);
+    }
+    .icon-box{
+      width:58px;height:58px;
+      display:grid;place-items:center;
+      border-radius:18px;
+      margin-bottom:16px;
+      background:linear-gradient(135deg,#edf8ff,#ebfffd);
+      color:var(--teal-dark);
+      font-size:28px;
+    }
+    .card h3{margin:0 0 8px;color:var(--navy);font-size:20px}
+    .card p{margin:0;color:var(--muted)}
+    .inline-cta{text-align:center;margin-top:28px}
+    .why-grid{grid-template-columns:repeat(6,1fr)}
+    .why-card{text-align:center;padding:20px 14px}
+    .why-card .icon-box{margin-left:auto;margin-right:auto}
+
+    /* Process */
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .step{text-align:center;position:relative}
+    .step-number{
+      width:38px;height:38px;border-radius:50%;
+      display:grid;place-items:center;
+      background:var(--navy);
+      color:#fff;font-weight:900;
+      margin:0 auto 14px;
+    }
+    .step .icon-box{margin-left:auto;margin-right:auto}
+    .trust-line{text-align:center;margin-top:26px;color:var(--teal-dark);font-weight:900}
+
+    /* Pricing */
+    .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .price-card{
+      background:#fff;border:1px solid var(--line);
+      border-radius:24px;overflow:hidden;
+      box-shadow:var(--shadow);
+      text-align:center;
+    }
+    .price-head{
+      padding:16px;color:#fff;font-weight:900;font-size:18px;
+      background:linear-gradient(135deg,#174fa0,#297dd6);
+    }
+    .price-card:nth-child(2) .price-head{background:linear-gradient(135deg,var(--teal-dark),var(--teal))}
+    .price-card:nth-child(3) .price-head{background:linear-gradient(135deg,var(--orange),#ff913b)}
+    .price-body{padding:28px 22px}
+    .price{
+      font-size:30px;
+      font-weight:900;
+      color:#174fa0;
+      margin-bottom:10px;
+    }
+    .price-card:nth-child(2) .price{color:var(--teal-dark)}
+    .price-card:nth-child(3) .price{color:var(--orange)}
+    .price-body p{color:var(--muted);min-height:52px}
+    .price-note{text-align:center;color:var(--muted);font-style:italic;margin:22px 0}
+    .price-cta{
+      display:flex;align-items:center;justify-content:center;
+      min-height:62px;border-radius:16px;
+      background:linear-gradient(135deg,var(--orange),#ff903b);
+      color:#fff;font-weight:900;font-size:20px;
+    }
+
+    /* Coverage */
+    .coverage-grid{
+      display:grid;
+      grid-template-columns:.9fr 1fr .9fr;
+      gap:24px;
+      align-items:stretch;
+    }
+    .map-card{
+      min-height:350px;
+      border-radius:26px;
+      background:
+        linear-gradient(rgba(255,255,255,.74),rgba(255,255,255,.74)),
+        url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/BlankMap-Vietnam.svg/800px-BlankMap-Vietnam.svg.png') center/contain no-repeat,
+        #dff3fa;
+      border:1px solid var(--line);
+      box-shadow:var(--shadow-soft);
+      position:relative;
+      overflow:hidden;
+    }
+    .map-card::before{
+      content:"";
+      position:absolute;left:42%;top:33%;
+      width:34px;height:34px;border-radius:50% 50% 50% 0;
+      transform:rotate(-45deg);
+      background:var(--teal);
+      box-shadow:0 10px 20px rgba(22,183,176,.25);
+    }
+    .support-list{display:grid;gap:14px}
+    .support-item{
+      background:#fff;border:1px solid var(--line);
+      border-radius:18px;padding:18px;
+      display:flex;gap:14px;align-items:flex-start;
+      box-shadow:var(--shadow-soft);
+    }
+    .support-item .icon-box{margin:0;flex:0 0 52px;width:52px;height:52px}
+    .support-item strong{display:block;color:var(--navy)}
+    .support-item span{color:var(--muted)}
+    .contact-card h3{margin-top:0;color:var(--navy);font-size:24px}
+    .contact-list{display:grid;gap:14px}
+    .contact-row{display:flex;gap:12px;align-items:flex-start}
+    .contact-row i{
+      width:36px;height:36px;flex:0 0 36px;
+      display:grid;place-items:center;
+      border-radius:12px;
+      background:#edf8ff;color:var(--teal-dark);
+      font-style:normal;
+    }
+
+    /* Form */
+    .lead-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:24px;
+    }
+    form{display:grid;gap:14px}
+    input,select,textarea{
+      width:100%;
+      padding:15px 16px;
+      border-radius:13px;
+      border:1px solid #cfdeea;
+      outline:none;
+      background:#fbfdff;
+      color:var(--text);
+      font:inherit;
+    }
+    textarea{min-height:110px;resize:vertical}
+    input:focus,select:focus,textarea:focus{
+      border-color:var(--teal);
+      box-shadow:0 0 0 4px rgba(22,183,176,.10);
+      background:#fff;
+    }
+
+    /* Footer */
+    footer{
+      background:linear-gradient(135deg,#06182f,#0a2d50);
+      color:#d8e4ee;
+      padding:54px 0 28px;
+    }
+    .footer-grid{
+      display:grid;
+      grid-template-columns:1.3fr 1fr 1fr 1.2fr;
+      gap:34px;
+    }
+    footer h4{color:#fff;margin:0 0 14px}
+    footer ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+    footer p{color:#b8cad8}
+    .newsletter{display:grid;gap:10px}
+    .copyright{
+      border-top:1px solid rgba(255,255,255,.12);
+      margin-top:34px;padding-top:20px;text-align:center;color:#9fb2c1
+    }
+
+    /* Floating */
+    .floating{
+      position:fixed;right:18px;bottom:18px;z-index:1000;
+      display:flex;flex-direction:column;gap:10px;
+    }
+    .float-btn{
+      min-width:168px;padding:14px 18px;border-radius:999px;
+      color:#fff;font-weight:900;text-align:center;
+      box-shadow:0 16px 32px rgba(0,0,0,.20);
+    }
+    .call{background:linear-gradient(135deg,var(--orange),#ff8d33)}
+    .zalo{background:linear-gradient(135deg,#0874d6,#16a3ff)}
+
+    @media(max-width:1024px){
+      .menu{display:none}
+      .mobile-toggle{display:block}
+      .hero-grid,.about-grid,.coverage-grid,.lead-grid{grid-template-columns:1fr}
+      .hero-float{right:16px}
+      .why-grid{grid-template-columns:repeat(3,1fr)}
+      .problem-grid,.pricing-grid{grid-template-columns:repeat(2,1fr)}
+      .steps{grid-template-columns:repeat(2,1fr)}
+      .counter-strip{grid-template-columns:repeat(2,1fr)}
+      .counter:nth-child(2n){border-right:none}
+      .footer-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:640px){
+      .section{padding:60px 0}
+      .nav-actions .btn{display:none}
+      .brand{font-size:19px}
+      .hero{padding-top:36px}
+      .hero h1{font-size:44px}
+      .hero-points,.problem-grid,.pricing-grid,.steps,.why-grid,.counter-strip,.hero-stats{grid-template-columns:1fr}
+      .hero-actions .btn{width:100%}
+      .hero-media{min-height:360px}
+      .hero-media-inner{min-height:336px}
+      .hero-float{position:static;margin-top:10px}
+      .image-collage{grid-template-columns:1fr}
+      .small-stack{grid-template-columns:1fr 1fr}
+      .experience-badge{left:12px}
+      .footer-grid{grid-template-columns:1fr}
+      .floating{left:12px;right:12px;bottom:12px;flex-direction:row}
+      .float-btn{flex:1;min-width:0;font-size:14px}
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <span class="brand-mark">🐼</span>
+        <span>Gấu Trúc Đỏ<small>Sửa chữa thiết bị y tế tận tâm</small></span>
+      </a>
+      <nav class="menu">
+        <a href="#top">Trang chủ</a>
+        <a href="#gioi-thieu">Giới thiệu</a>
+        <a href="#dich-vu">Dịch vụ</a>
+        <a href="#bang-gia">Bảng giá</a>
+        <a href="#lien-he">Liên hệ</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-teal" href="tel:0967032459">☎ 0967 032 459</a>
+        <button class="mobile-toggle">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow" style="color:#42d7d0">Sửa chữa chuyên nghiệp</div>
+            <h1>Sửa Máy Đo<br><span>Huyết Áp</span></h1>
+            <p class="hero-lead">
+              Gấu Trúc Đỏ chuyên sửa chữa máy đo huyết áp điện tử bắp tay, cổ tay và máy chuyên dụng cho gia đình, phòng khám, bệnh viện.
+            </p>
+
+            <div class="hero-points">
+              <div class="point"><i>✓</i><span>Báo giá trước khi sửa</span></div>
+              <div class="point"><i>✓</i><span>Kỹ thuật viên tay nghề cao</span></div>
+              <div class="point"><i>✓</i><span>Bảo hành 3–6 tháng</span></div>
+              <div class="point"><i>✓</i><span>Hỗ trợ gửi máy toàn quốc</span></div>
+            </div>
+
+            <div class="hero-actions">
+              <a class="btn btn-teal" href="tel:0967032459">☎ Gọi ngay: 0967 032 459</a>
+              <a class="btn btn-outline" href="#lien-he">🚚 Gửi máy sửa</a>
+            </div>
+            <div class="hero-meta">⏱ Thời gian làm việc: 8:00 – 18:00, Thứ 2 – Chủ nhật</div>
+          </div>
+
+          <div class="hero-media">
+            <div class="hero-media-inner">
+              <img src="hero-sua-may-do-huyet-ap.png" alt="Kỹ thuật viên sửa máy đo huyết áp">
+            </div>
+            <div class="hero-float one"><strong>🛡 Bảo hành 3–6 tháng</strong><span>Rõ ràng sau sửa chữa</span></div>
+            <div class="hero-float two"><strong>👨‍🔧 Kỹ thuật viên chuyên sâu</strong><span>Kiểm tra đúng lỗi</span></div>
+            <div class="hero-float three"><strong>🚚 Hỗ trợ toàn quốc</strong><span>Nhận máy và gửi trả tận nơi</span></div>
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>30+</strong><span>Kỹ thuật viên</span></div>
+          <div class="hero-stat"><strong>24h–72h</strong><span>Thời gian sửa</span></div>
+          <div class="hero-stat"><strong>Miễn phí</strong><span>Kiểm tra lỗi</span></div>
+          <div class="hero-stat"><strong>Rõ ràng</strong><span>Báo giá trước</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gioi-thieu">
+      <div class="container about-grid">
+        <div class="image-collage">
+          <img class="big" src="hero-sua-may-do-huyet-ap.png" alt="Sửa chữa bo mạch máy đo huyết áp">
+          <div class="small-stack">
+            <img src="hero-sua-may-do-huyet-ap.png" alt="Kiểm tra linh kiện">
+            <img src="hero-sua-may-do-huyet-ap.png" alt="Kiểm tra máy sau sửa">
+          </div>
+          <div class="experience-badge"><strong>10+ năm</strong>Kinh nghiệm sửa thiết bị y tế</div>
+        </div>
+
+        <div class="about-copy">
+          <div class="eyebrow">Về Gấu Trúc Đỏ</div>
+          <h2>Đơn vị sửa máy đo huyết áp uy tín hàng đầu</h2>
+          <p>Chúng tôi hướng đến dịch vụ sửa chữa nhanh, chính xác, minh bạch và có chính sách bảo hành rõ ràng.</p>
+
+          <div class="feature-list">
+            <div class="feature-item">
+              <div class="feature-icon">🧾</div>
+              <div><strong>Báo giá minh bạch</strong><span>Báo trước khi sửa, hạn chế phát sinh chi phí.</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">⚙️</div>
+              <div><strong>Linh kiện chất lượng</strong><span>Linh kiện tương thích, độ bền tốt và rõ nguồn gốc.</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">🛡</div>
+              <div><strong>Bảo hành 3–6 tháng</strong><span>Hỗ trợ sau sửa nhanh chóng và rõ ràng.</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">🚚</div>
+              <div><strong>Nhận máy toàn quốc</strong><span>Hướng dẫn đóng gói, nhận máy và gửi trả tận nơi.</span></div>
+            </div>
+          </div>
+
+          <a class="btn btn-teal" href="#dich-vu">Tìm hiểu thêm →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" style="padding-top:0">
+      <div class="container">
+        <div class="counter-strip">
+          <div class="counter"><strong>1.500+</strong><span>Máy đã sửa chữa</span></div>
+          <div class="counter"><strong>98%</strong><span>Khách hàng hài lòng</span></div>
+          <div class="counter"><strong>30+</strong><span>Kỹ thuật viên</span></div>
+          <div class="counter"><strong>24–72h</strong><span>Thời gian sửa</span></div>
+          <div class="counter"><strong>10+</strong><span>Năm kinh nghiệm</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="dich-vu">
+      <div class="container">
+        <h2 class="section-title">Máy đo huyết áp của bạn đang gặp vấn đề?</h2>
+        <p class="section-subtitle">Những lỗi phổ biến thường được tiếp nhận và kiểm tra tại trung tâm.</p>
+
+        <div class="grid problem-grid">
+          <article class="card"><div class="icon-box">⏻</div><h3>Không lên nguồn</h3><p>Máy không bật, không phản hồi hoặc chập chờn.</p></article>
+          <article class="card"><div class="icon-box">▭</div><h3>Màn hình lỗi hoặc mờ</h3><p>Hiển thị sai, mờ, thiếu nét hoặc chớp tắt.</p></article>
+          <article class="card"><div class="icon-box">☝</div><h3>Nút bấm không hoạt động</h3><p>Nút liệt, bấm không nhận hoặc phản hồi không ổn định.</p></article>
+          <article class="card"><div class="icon-box">◎</div><h3>Không đo chính xác</h3><p>Kết quả sai lệch hoặc thay đổi bất thường giữa các lần đo.</p></article>
+          <article class="card"><div class="icon-box">◉</div><h3>Bơm hơi yếu hoặc không bơm</h3><p>Máy không tạo đủ áp hoặc bơm quá chậm.</p></article>
+          <article class="card"><div class="icon-box">▣</div><h3>Cuff hoặc dây hơi bị lỗi</h3><p>Vòng bít xì hơi, dây gãy hoặc đầu nối hỏng.</p></article>
+        </div>
+
+        <div class="inline-cta">
+          <a class="btn btn-teal" href="#lien-he">Gửi yêu cầu tư vấn</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Vì sao chọn Gấu Trúc Đỏ?</h2>
+        <p class="section-subtitle">Tập trung vào chuyên môn, tốc độ, minh bạch và hỗ trợ khách hàng lâu dài.</p>
+
+        <div class="grid why-grid">
+          <article class="card why-card"><div class="icon-box">👨‍🔧</div><h3>Kỹ thuật viên chuyên sâu</h3></article>
+          <article class="card why-card"><div class="icon-box">⚡</div><h3>Sửa nhanh 24–72h</h3></article>
+          <article class="card why-card"><div class="icon-box">🛡</div><h3>Bảo hành 3–6 tháng</h3></article>
+          <article class="card why-card"><div class="icon-box">💰</div><h3>Giá hợp lý, minh bạch</h3></article>
+          <article class="card why-card"><div class="icon-box">🤝</div><h3>Hỗ trợ tận tâm</h3></article>
+          <article class="card why-card"><div class="icon-box">🚚</div><h3>Nhận máy toàn quốc</h3></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="container">
+        <h2 class="section-title">Quy trình sửa chữa 4 bước</h2>
+        <p class="section-subtitle">Đơn giản, rõ ràng và thuận tiện từ lúc tiếp nhận đến khi bàn giao.</p>
+
+        <div class="steps">
+          <article class="card step"><div class="step-number">1</div><div class="icon-box">☎</div><h3>Tiếp nhận & kiểm tra</h3><p>Ghi nhận tình trạng và kiểm tra ban đầu.</p></article>
+          <article class="card step"><div class="step-number">2</div><div class="icon-box">📋</div><h3>Báo giá minh bạch</h3><p>Thông báo nguyên nhân và chi phí dự kiến.</p></article>
+          <article class="card step"><div class="step-number">3</div><div class="icon-box">🔧</div><h3>Sửa chữa chuyên nghiệp</h3><p>Thực hiện khi khách hàng đồng ý.</p></article>
+          <article class="card step"><div class="step-number">4</div><div class="icon-box">✅</div><h3>Kiểm tra & bàn giao</h3><p>Test máy kỹ trước khi giao lại.</p></article>
+        </div>
+        <div class="trust-line">✓ Kiểm tra lỗi miễn phí · ✓ Báo giá trước khi sửa · ✓ Không phát sinh chi phí</div>
+      </div>
+    </section>
+
+    <section class="section" id="bang-gia">
+      <div class="container">
+        <h2 class="section-title">Bảng giá tham khảo</h2>
+        <p class="section-subtitle">Giá thực tế phụ thuộc vào tình trạng máy và linh kiện cần xử lý.</p>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <div class="price-head">Kiểm tra & vệ sinh</div>
+            <div class="price-body">
+              <div class="price">150.000 – 250.000đ</div>
+              <p>Kiểm tra, vệ sinh máy và tư vấn cơ bản.</p>
+              <a class="btn btn-outline" href="#lien-he">Liên hệ</a>
+            </div>
+          </article>
+          <article class="price-card">
+            <div class="price-head">Sửa lỗi thông thường</div>
+            <div class="price-body">
+              <div class="price">250.000 – 550.000đ</div>
+              <p>Lỗi nguồn, màn hình, nút bấm, bơm hơi, cảm biến.</p>
+              <a class="btn btn-outline" href="#lien-he">Liên hệ</a>
+            </div>
+          </article>
+          <article class="price-card">
+            <div class="price-head">Sửa lỗi phức tạp</div>
+            <div class="price-body">
+              <div class="price">400.000 – 900.000đ</div>
+              <p>Thay linh kiện, lỗi bo mạch hoặc cần hiệu chuẩn.</p>
+              <a class="btn btn-outline" href="#lien-he">Liên hệ</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="price-note">* Giá có thể thay đổi tùy tình trạng máy. Vui lòng liên hệ để được báo giá chính xác.</div>
+        <a class="price-cta" href="tel:0967032459">☎ Gọi ngay để được tư vấn và báo giá: 0967 032 459</a>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="container">
+        <h2 class="section-title">Hỗ trợ khu vực rộng khắp</h2>
+        <p class="section-subtitle">Nhận máy tại địa phương và hỗ trợ khách hàng gửi máy từ xa.</p>
+
+        <div class="coverage-grid">
+          <div class="map-card"></div>
+
+          <div class="support-list">
+            <div class="support-item"><div class="icon-box">🚚</div><div><strong>Gửi máy toàn quốc</strong><span>Nhận máy – sửa chữa – gửi trả tận nơi.</span></div></div>
+            <div class="support-item"><div class="icon-box">⏱</div><div><strong>Hỗ trợ nhanh chóng</strong><span>Tư vấn và hỗ trợ trong giờ làm việc.</span></div></div>
+            <div class="support-item"><div class="icon-box">🛡</div><div><strong>An toàn – đảm bảo</strong><span>Hướng dẫn đóng gói cẩn thận trước khi gửi.</span></div></div>
+          </div>
+
+          <div class="card contact-card">
+            <h3>Thông tin liên hệ</h3>
+            <div class="contact-list">
+              <div class="contact-row"><i>☎</i><div><strong>0967 032 459</strong></div></div>
+              <div class="contact-row"><i>✉</i><div>support@gautrucdo.com</div></div>
+              <div class="contact-row"><i>🌐</i><div>www.gautrucdo.com</div></div>
+              <div class="contact-row"><i>📍</i><div>181 Cao Thắng, Phường 12, Quận 10, TP.HCM</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="lien-he">
+      <div class="container">
+        <h2 class="section-title">Để lại thông tin – Chúng tôi gọi lại ngay</h2>
+        <p class="section-subtitle">Điền tình trạng máy để kỹ thuật viên tư vấn nhanh hơn.</p>
+
+        <div class="lead-grid">
+          <div class="card">
+            <form id="consultForm">
+              <input id="name" type="text" placeholder="Họ và tên" required>
+              <input id="phone" type="tel" placeholder="Số điện thoại" required>
+              <select id="brand">
+                <option value="">Chọn hãng máy</option>
+                <option>Omron</option><option>Microlife</option><option>Beurer</option>
+                <option>Yuwell</option><option>Rossmax</option><option>Hãng khác</option>
+              </select>
+              <textarea id="issue" placeholder="Tình trạng máy"></textarea>
+              <input id="area" type="text" placeholder="Khu vực của bạn">
+              <button class="btn btn-primary" type="submit">Gửi yêu cầu tư vấn</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="eyebrow">Liên hệ nhanh</div>
+            <h3 style="font-size:30px;margin:0 0 20px;color:var(--navy)">Kỹ thuật viên sẵn sàng hỗ trợ</h3>
+            <div class="contact-list">
+              <div class="contact-row"><i>☎</i><div><strong>Hotline</strong><br><a href="tel:0967032459">0967 032 459</a></div></div>
+              <div class="contact-row"><i>💬</i><div><strong>Chat Zalo</strong><br><a href="https://zalo.me/0967032459" target="_blank">Nhắn tin ngay</a></div></div>
+              <div class="contact-row"><i>📍</i><div><strong>Địa chỉ</strong><br>181 Cao Thắng, Phường 12, Quận 10, TP.HCM</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="brand" style="color:#fff"><span class="brand-mark">🐼</span><span>Gấu Trúc Đỏ<small style="color:#9fb5c7">Sửa chữa thiết bị y tế tận tâm</small></span></div>
+        <p>Chuyên sửa chữa máy đo huyết áp các loại. Nhanh chóng, minh bạch và có bảo hành rõ ràng.</p>
+      </div>
+      <div>
+        <h4>Dịch vụ</h4>
+        <ul>
+          <li>Sửa máy đo huyết áp bắp tay</li>
+          <li>Sửa máy đo huyết áp cổ tay</li>
+          <li>Sửa máy chuyên dụng</li>
+          <li>Bảo dưỡng & hiệu chuẩn</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hỗ trợ</h4>
+        <ul>
+          <li>Hướng dẫn gửi máy</li>
+          <li>Chính sách bảo hành</li>
+          <li>Câu hỏi thường gặp</li>
+          <li>Liên hệ</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Đăng ký nhận tin</h4>
+        <p>Nhận ưu đãi và mẹo chăm sóc thiết bị y tế.</p>
+        <div class="newsletter">
+          <input type="email" placeholder="Nhập email của bạn">
+          <button class="btn btn-teal">Đăng ký</button>
+        </div>
+      </div>
+    </div>
+    <div class="container copyright">© 2026 Gấu Trúc Đỏ. All rights reserved.</div>
+  </footer>
+
+  <div class="floating">
+    <a class="float-btn call" href="tel:0967032459">☎ Gọi ngay</a>
+    <a class="float-btn zalo" href="https://zalo.me/0967032459" target="_blank">💬 Chat Zalo</a>
+  </div>
+
+  <script>
+    document.getElementById('consultForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const brand = document.getElementById('brand').value.trim();
+      const issue = document.getElementById('issue').value.trim();
+      const area = document.getElementById('area').value.trim();
+
+      const msg =
+        'Xin chào, tôi cần tư vấn sửa máy đo huyết áp.%0A' +
+        'Họ tên: ' + encodeURIComponent(name) + '%0A' +
+        'Số điện thoại: ' + encodeURIComponent(phone) + '%0A' +
+        'Hãng máy: ' + encodeURIComponent(brand || 'Chưa rõ') + '%0A' +
+        'Tình trạng: ' + encodeURIComponent(issue || 'Chưa mô tả') + '%0A' +
+        'Khu vực: ' + encodeURIComponent(area || 'Chưa cung cấp');
+
+      window.open('https://zalo.me/0967032459?text=' + msg, '_blank');
+    });
+  </script>
+</body>
+</html>
